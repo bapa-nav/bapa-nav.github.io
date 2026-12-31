@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420">
+  <rect width="1120" height="420" rx="8" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="388" rx="8" fill="#f7f7f9" stroke="#e4e5e9" stroke-width="1.5"/>
+
+  <!-- Module 1 -->
+  <rect x="70" y="130" width="230" height="160" rx="10" fill="#ffffff" stroke="#7560a5" stroke-width="2"/>
+  <text x="185" y="195" fill="#2d3139" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Observation &amp; State</text>
+  <text x="185" y="228" fill="#626772" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">Robot &amp; Environment</text>
+
+  <!-- Arrow 1 -->
+  <line x1="300" y1="210" x2="395" y2="210" stroke="#7560a5" stroke-width="2.5"/>
+  <polygon points="395,202 411,210 395,218" fill="#7560a5"/>
+
+  <!-- Module 2 -->
+  <rect x="415" y="110" width="290" height="200" rx="10" fill="#f4f1f8" stroke="#7560a5" stroke-width="2.5"/>
+  <text x="560" y="185" fill="#604a90" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Core Algorithm</text>
+  <text x="560" y="220" fill="#626772" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">Replace with static/images/framework.png</text>
+  <text x="560" y="246" fill="#626772" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle">(Prediction / Planning / Control)</text>
+
+  <!-- Arrow 2 -->
+  <line x1="705" y1="210" x2="800" y2="210" stroke="#7560a5" stroke-width="2.5"/>
+  <polygon points="800,202 816,210 800,218" fill="#7560a5"/>
+
+  <!-- Module 3 -->
+  <rect x="820" y="130" width="230" height="160" rx="10" fill="#ffffff" stroke="#7560a5" stroke-width="2"/>
+  <text x="935" y="195" fill="#2d3139" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Robot Execution</text>
+  <text x="935" y="228" fill="#626772" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">Closed-Loop Action</text>
+
+  <!-- Feedback Loop -->
+  <path d="M935 130 V66 H185 V120" fill="none" stroke="#626772" stroke-width="2" stroke-dasharray="7 6"/>
+  <polygon points="178,118 185,130 192,118" fill="#626772"/>
+  <text x="560" y="54" fill="#626772" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Closed-Loop Feedback</text>
+</svg>

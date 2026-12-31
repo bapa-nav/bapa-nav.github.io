@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAPA: Belief-Guided Active Policy Adaptation for Offline-to-Online Robot Crowd Navigation</title>
+  <meta name="description" content="Project page for BAPA: Belief-Guided Active Policy Adaptation for Offline-to-Online Robot Crowd Navigation.">
+  <meta name="theme-color" content="#7560a5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BAPA: Belief-Guided Active Policy Adaptation for Offline-to-Online Robot Crowd Navigation">
+  <meta property="og:description" content="Real-world TurtleBot 4 trials and CrowdNav simulation demonstrations for BAPA.">
+  <meta property="og:image" content="static/images/framework.png">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+  <header class="publication-header" id="top">
+    <div class="container">
+      <h1 class="publication-title"><span class="project-name">BAPA:</span> Belief-Guided Active Policy Adaptation for Offline-to-Online Robot Crowd Navigation</h1>
+
+      <!--
+        双盲审稿期间保持作者与单位注释状态；录用后再取消注释：
+        <div class="publication-authors">First Author<sup>1</sup>, Second Author<sup>1</sup>, Third Author<sup>2</sup></div>
+        <div class="publication-affiliations"><sup>1</sup>University A &nbsp;&nbsp; <sup>2</sup>University B</div>
+      -->
+
+      <nav class="resource-links" aria-label="Project resources">
+        <a class="resource-button is-pending" data-resource="github" role="link" aria-disabled="true" title="Code will be released upon acceptance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.5c0-1 .1-1.4-.5-2 3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4c.2-.4.7-1.9-.2-3.9 0 0-1.2-.4-4 1.5a14 14 0 0 0-7.2 0c-2.8-1.9-4-1.5-4-1.5-.9 2-.4 3.5-.2 3.9a5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3-.6.6-.5 1.2-.5 2V22"></path></svg>GitHub</a>
+        <a class="resource-button is-pending" data-resource="arxiv" role="link" aria-disabled="true" title="arXiv link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 12 18M18 3 6 21M5 3h3M16 21h3"></path></svg>arXiv</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== Videos: 实机 + 仿真 并排展示 ==================== -->
+    <section class="teaser" id="demo" aria-label="Robot navigation demonstrations">
+      <div class="container">
+        <div class="video-row">
+          <!-- Video 1: 实机视频 -->
+          <figure class="video-block">
+            <div class="video-frame">
+              <video id="demo-video-real" controls muted loop playsinline preload="metadata" aria-label="Real-world TurtleBot 4 crowd navigation demonstration" aria-describedby="demo-caption-real">
+                <source src="static/videos/real_world.mp4#t=0.1" type="video/mp4">
+                Your browser does not support embedded video. <a href="static/videos/real_world.mp4">Download the real-world navigation demo.</a>
+              </video>
+            </div>
+            <figcaption id="demo-caption-real" class="demo-caption"><strong>Real-world TurtleBot 4 trial.</strong> Zero-shot sim-to-real deployment of <strong>BAPA</strong> navigating smoothly and collision-free among six intersecting pedestrians in an indoor hall.</figcaption>
+          </figure>
+
+          <!-- Video 2: 仿真导航视频 -->
+          <figure class="video-block">
+            <div class="video-frame">
+              <video id="demo-video-sim" controls muted loop playsinline preload="metadata" aria-label="BAPA crowd navigation simulation demonstration" aria-describedby="demo-caption-sim">
+                <source src="static/videos/sim_navigation.mp4#t=0.1" type="video/mp4">
+                Your browser does not support embedded video. <a href="static/videos/sim_navigation.mp4">Download the simulation navigation demo.</a>
+              </video>
+            </div>
+            <figcaption id="demo-caption-sim" class="demo-caption"><strong>Crowd navigation simulation.</strong> <strong>BAPA</strong> navigating through a ten-pedestrian crowd toward the green star, showing candidate action trajectories, the selected dark-blue plan, and the gray dashed executed path.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Abstract ==================== -->
+    <section class="section section-tinted" id="abstract">
+      <div class="container reading-width">
+        <h2>Abstract</h2>
+        <div class="abstract-text">
+          <p>Offline-to-online reinforcement learning (O2O RL) offers a promising paradigm for robot crowd navigation by initializing policies from offline data and adapting through online interaction. However, as the robot updates its policy online, closed-loop pedestrian feedback induces non-stationary crowd dynamics, sharpening the trade-off between offline conservatism and online adaptation. To address this challenge, this paper proposes <strong>Belief-Guided Active Policy Adaptation (BAPA)</strong>. BAPA infers transition-level Bayesian beliefs over offline, online, and uncertain dynamics regimes, coupling them with policy-support compatibility to regulate value learning. This accelerates adaptation on emerging online dynamics and preserves compatible offline priors, while suppressing high-uncertainty transitions alongside outdated off-support samples. Because value updates alone rely on passive replay, BAPA further integrates clearance-aware active exploration with belief-gated policy refinement to safely collect informative close-range interactions and improve continuous actions beyond offline support. Simulations and zero-shot TurtleBot 4 trials confirm superior safety, efficiency, and sim-to-real transferability over representative O2O RL baselines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Framework Overview ==================== -->
+    <section class="section" id="framework">
+      <div class="container">
+        <h2>Framework Overview</h2>
+        <p class="section-intro">A closed-loop offline-to-online framework coupling CausalNav dynamics belief inference, belief-guided value adaptation, and clearance-aware active policy refinement.</p>
+        <figure class="framework-figure">
+          <a href="static/images/framework.png" target="_blank" rel="noopener" aria-label="Open the BAPA framework figure at full resolution"><img src="static/images/framework.png" width="3098" height="1632" alt="Overall framework of BAPA showing CausalNav dual dynamics models, belief-guided value adaptation (BVA), and active exploration and policy refinement (AEPR)." loading="lazy"></a>
+          <figcaption>Overall framework of BAPA. Contrasting frozen offline and online-adapted CausalNav dynamics models yields transition-level Bayesian beliefs that combine with policy-support compatibility to regulate value learning (BVA), while clearance-aware active exploration and belief-gated policy refinement (AEPR) safely gather informative interactions and improve continuous actions beyond offline support.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== Experimental Results ==================== -->
+    <section class="section results-section" id="results">
+      <div class="container">
+        <h2>Experimental Results</h2>
+        <div class="table-scroll" role="region" aria-label="Full simulation and ablation results; scroll horizontally on small screens" tabindex="0">
+          <table>
+            <caption>Simulation evaluation in the mixed ORCA–SFM crowd · 500 test episodes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Evaluation</th>
+                <th scope="col">Method</th>
+                <th scope="col">Success<span>(%) ↑</span></th>
+                <th scope="col">Collision<span>(%) ↓</span></th>
+                <th scope="col">Timeout<span>(%) ↓</span></th>
+                <th scope="col">Time<span>(s) ↓</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="6">Main Comparison<br><span>(5 seeds, mean ± std)</span></th><th scope="row">SPA</th><td>92.80 ± 1.00</td><td>7.20 ± 1.00</td><td>0.00 ± 0.00</td><td>12.88 ± 0.14</td></tr>
+              <tr><th scope="row">WSRL</th><td>91.60 ± 1.20</td><td>8.40 ± 1.20</td><td>0.00 ± 0.00</td><td>14.09 ± 0.07</td></tr>
+              <tr><th scope="row">Cal-QL</th><td>88.60 ± 1.30</td><td>11.20 ± 1.31</td><td>0.20 ± 0.14</td><td>14.25 ± 0.13</td></tr>
+              <tr><th scope="row">CPR</th><td>92.00 ± 1.10</td><td>8.00 ± 1.10</td><td>0.00 ± 0.00</td><td>11.40 ± 0.10</td></tr>
+              <tr><th scope="row">IQL</th><td>84.40 ± 1.80</td><td>15.60 ± 1.80</td><td>0.00 ± 0.00</td><td>14.75 ± 0.21</td></tr>
+              <tr class="ours"><th scope="row">BAPA (Ours)</th><td><strong>95.20 ± 0.80</strong></td><td><strong>4.80 ± 0.80</strong></td><td><strong>0.00 ± 0.00</strong></td><td><strong>10.53 ± 0.09</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Ablation Study<br><span>(BVA &amp; AEPR)</span></th><th scope="row">IQL (w/o BVA &amp; AEPR)</th><td>84.40</td><td>15.60</td><td>0.00</td><td>14.75</td></tr>
+              <tr><th scope="row">BAPA w/o BVA</th><td>89.20</td><td>10.80</td><td>0.00</td><td>10.82</td></tr>
+              <tr><th scope="row">BAPA w/o AEPR</th><td>91.80</td><td>8.20</td><td>0.00</td><td>11.10</td></tr>
+              <tr class="ours"><th scope="row">BAPA (Ours)</th><td><strong>95.20</strong></td><td><strong>4.80</strong></td><td><strong>0.00</strong></td><td><strong>10.53</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">All methods are evaluated under the same offline ORCA dataset (5 × 10<sup>5</sup> transitions), online interaction budget, and mixed ORCA–SFM test crowd. Navigation time is averaged over successful episodes.</p>
+      </div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+</body>
+</html>
